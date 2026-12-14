@@ -375,7 +375,7 @@ namespace RPMac {
             } catch { }
             try { Icon = AppIconSource(); } catch { }
             Background = BG; Foreground = TXT;
-            FontFamily = new FontFamily("Segoe UI");
+            FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI, Microsoft YaHei");
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             TextOptions.SetTextFormattingMode(this, TextFormattingMode.Ideal);
 
@@ -1897,8 +1897,8 @@ namespace RPMac {
             col.Children.Add(langRow);
             col.Children.Add(new TextBlock { Text = I18n.T("Choose the interface language."), Foreground = SUB, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 8) });
             var langChips = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 14) };
-            string[] langs = { "en", "it" };
-            string[] langLabels = { "English", "Italiano" };
+            string[] langs = { "en", "it", "zh" };
+            string[] langLabels = { "English", "Italiano", "简体中文" };
             for (int li = 0; li < langs.Length; li++) {
                 string lc = langs[li];
                 bool lact = (Settings.Language == lc);
@@ -3168,7 +3168,7 @@ namespace RPMac {
             ShowActivated = false;            // no roba el foco al juego/app
             ResizeMode = ResizeMode.NoResize;
             SizeToContent = SizeToContent.WidthAndHeight;
-            FontFamily = new FontFamily("Segoe UI");
+            FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI, Microsoft YaHei");
 
             panel = new StackPanel();
 
@@ -3263,7 +3263,7 @@ namespace RPMac {
         public static HashSet<string> OverlayItems = null; // null = mostrar todo
         public static string Theme = "dark";
         public static string TrayMode = "icon";  // "icon", "none", "highest", or a sensor key
-        public static string Language = "en";    // "en" or "it"
+        public static string Language = "en";    // "en", "it" or "zh"
         // Suaviza la curva: ignora cambios pequeños y baja despacio, para que el ventilador
         // no persiga cada oscilación de un grado (que se oye como un subir/bajar constante).
         public static bool Smoothing = true;
@@ -3298,7 +3298,7 @@ namespace RPMac {
                     else if (s.Length >= 2 && s[0] == "ovsel") OverlayItems = new HashSet<string>(s[1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
                     else if (s.Length >= 2 && s[0] == "theme") Theme = s[1];
                     else if (s.Length >= 2 && s[0] == "traymode") TrayMode = s[1];
-                    else if (s.Length >= 2 && s[0] == "lang") { string l = s[1]; if (l == "en" || l == "it") Language = l; }
+                    else if (s.Length >= 2 && s[0] == "lang") { string l = s[1]; if (l == "en" || l == "it" || l == "zh") Language = l; }
                     else if (s.Length >= 2 && s[0] == "activepreset") ActivePreset = s[1];
                     else if (s.Length >= 2 && s[0] == "startpreset") StartupPreset = (s[1] == "") ? null : s[1];
                     else if (s.Length >= 2 && s[0] == "smooth") Smoothing = (s[1] == "1");
